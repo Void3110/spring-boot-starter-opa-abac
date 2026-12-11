@@ -21,8 +21,8 @@ plus a **runnable example** that demonstrates the whole picture end to end.
 > **2. The way it was built** — this repo is also a **worked case study in high-autonomy AI-assisted
 > engineering**. Every feature was shipped through the same documented, self-correcting **loop** —
 > `plan → decompose → autonomous-implement → review` — where each pass leaves artifacts (in **Mulch**
-> and this vault) that make the next one sharper. **31 feature slices, 35 ADRs, 1350 unit/IT tests +
-> 69 browser-free SPA unit tests + `opa test` 451/451 + a 19-runner gateway matrix, an ABAC gate measured at +0.79 ms p50, a 0-Critical
+> and this vault) that make the next one sharper. **33 feature slices, 38 ADRs, 1537 unit/IT tests +
+> 72 browser-free SPA unit tests + `opa test` 459/459 + a 19-runner gateway matrix, an ABAC gate measured at +0.79 ms p50, a 0-Critical
 > security review** — all delivered this way, with the prompts and per-slice retrospectives kept
 > verbatim so the *method* is inspectable, not just the result. → **[How this repo is built](#how-this-repo-is-built-ai-assisted-engineering-the-second-deliverable)** · **[`docs/methodology/`](docs/methodology/README.md)**
 
@@ -47,19 +47,19 @@ zookie/consistency story, no reverse index) and honest prior art in the Spring/O
 
 ## Status
 
-✅ **1.4.0 — published to Maven Central.** Every functional slice is shipped and proven end-to-end
+✅ **1.5.0 — published to Maven Central.** Every functional slice is shipped and proven end-to-end
 (unit + Testcontainers ITs + `opa test` + a newman gateway matrix + a static-analysis quality gate + a
 browser-driven UI QA of the demo SPA), the codebase targets **Spring Boot 4.0 on Java 25**, and the
 library is resolvable under `dev.dmitriikonovalov`.
 
 ```kotlin
 // build.gradle.kts — pull in the whole line via the BOM, then reference modules version-free
-implementation(platform("dev.dmitriikonovalov:opa-abac-bom:1.4.0"))
+implementation(platform("dev.dmitriikonovalov:opa-abac-bom:1.5.0"))
 implementation("dev.dmitriikonovalov:opa-abac-spring-boot-starter")
 ```
 
 Seven coordinates publish: `opa-abac-{core, spring-security, spring-data, keycloak-directory, mcp,
-spring-boot-starter}` + the `opa-abac-bom` platform (`opa-abac-mcp` from 1.5.0, incubating). The three `example-*` services are demos and are
+spring-boot-starter}` + the `opa-abac-bom` platform (`opa-abac-mcp` is incubating, ADR 0036). The three `example-*` services are demos and are
 **not** published.
 
 **Shipped:**
@@ -125,6 +125,25 @@ delivered as its own reviewed slice. The technical plan lives in
 [`docs/to-do/planning/POC-ROADMAP/`](docs/to-do/planning/POC-ROADMAP/POC-ROADMAP.md); the release runbook
 is [`RELEASING.md`](RELEASING.md); the full picture (architecture, ADRs, guides) is in
 [`docs/`](docs/README.md).
+
+**1.5.0 (2026-12-11):** the **7th published coordinate (`opa-abac-mcp`, incubating)**, a fail-closed
+disabled starter, and Spring Boot **4.0.10**.
+- **`opa-abac-mcp`** ([ADR 0036](docs/architecture/adr/0036-mcp-auth-library-module.md)): the agent
+  tool-gate moves out of `example-mcp-server` into a published library module in the BOM, auto-configured by
+  the starter (`OpaMcpAutoConfiguration`). It gates all four MCP Java SDK 2.0.x tool-specification types
+  (sync/async × stateful/stateless), introduces `PrincipalCeilingSupplier`, the `agent-clients` guard
+  (`tool-gate-actor-required`), wrap-time bidirectional `ToolRegistry` verification, and tool-gate input
+  schema v1 (`opa-abac.mcp.tool-gate/v1`). Tested on both Spring Boot **4.0.x and 4.1.x** in CI.
+- **Disabled starter fails closed** ([ADR 0038](docs/architecture/adr/0038-disabled-starter-never-ungates-declared-gates.md)):
+  `opa.abac.enabled=false` now refuses to start if any bean declares `@OpaPreAuthorize`, unless
+  `opa.abac.allow-ungated-methods=true` is set explicitly.
+- **Gateway-trust posture & example rig** ([ADR 0035](docs/architecture/adr/0035-audience-bound-gateway-tokens.md)):
+  `trust-forwarded-jwt` docs now name all four gateway checks (signature, expiry, issuer, and audience); the
+  example rig moves to APISIX 3.19.0 with audience-bound tokens, RFC 9728 OAuth discovery in
+  `example-mcp-server`, a public PKCE host agent client, and realm-wide refresh-token rotation.
+- **Dependencies:** Spring Boot **4.0.10** (`springBootCompat` **4.1.3**), re-aligning `opa-abac-core`'s
+  Jackson 3 pin to **3.1.8** and moving Tomcat to **11.0.27** — pre-publish OSV sweep **CLEAN** (0 hits
+  across 193 resolved coordinates). See [`CHANGELOG.md`](CHANGELOG.md) for the upgrade notes.
 
 **1.4.0 (2026-10-05):** **"could not decide" is no longer reported as "no".** A policy-engine failure or a
 role-source outage is still fail-closed, but it now surfaces as a typed `DecisionIndeterminateException` —
@@ -516,9 +535,9 @@ verified — nothing is hidden behind "the AI did it."
 
 | | |
 |---|---|
-| **31** feature slices | each planned → decomposed → implemented (autonomously or collaboratively) → reviewed |
-| **35** ADRs | every structural fork pinned as an immutable decision record |
-| **1350** unit/IT tests · `opa test` **451/451** · **19**-runner gateway matrix | the automated proof, real Postgres (Testcontainers) + through-the-gateway |
+| **33** feature slices | each planned → decomposed → implemented (autonomously or collaboratively) → reviewed |
+| **38** ADRs | every structural fork pinned as an immutable decision record |
+| **1537** unit/IT tests · `opa test` **459/459** · **19**-runner gateway matrix | the automated proof, real Postgres (Testcontainers) + through-the-gateway |
 | **+0.79 ms** ABAC gate at p50 | measured on the real rig, statistically flat at the tail ([PERFORMANCE.md](PERFORMANCE.md)) |
 | **0 Critical** security review | pre-publish 8-angle review + secret scan + CVE sweep, findings fixed |
 
