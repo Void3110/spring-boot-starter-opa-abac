@@ -14,8 +14,7 @@ tags:
 >
 > Take from the top. Each item is self-contained: no item blocks another.
 >
-> **Status 2026-09-07: items 1–9 are SHIPPED.** (Items 21–24 were opened 2026-10-10 by MCP-AUTH-LIBRARY — 24 by its layer-3 review.) (Items 25–29 were opened 2026-10-29 by GATEWAY-AUDIENCE-BINDING — 25–26 its two named successors; 27–28 found by its real-client login, QA E13, and fixed on the same branch; 29 found by its review.) Item 10 remains — the same shape item 9 had (a
-> BOM-managed version, no reachable path), waiting on the next Boot patch line.
+> **Status 2026-12-11: items 1–10 are SHIPPED.** (Item 10 closed at the 1.5.0 cut by `springBoot` 4.0.8 → 4.0.10 + `jackson` 3.1.7 → 3.1.8.) (Items 21–24 were opened 2026-10-10 by MCP-AUTH-LIBRARY — 24 by its layer-3 review.) (Items 25–29 were opened 2026-10-29 by GATEWAY-AUDIENCE-BINDING — 25–26 its two named successors; 27–28 found by its real-client login, QA E13, and fixed on the same branch; 29 found by its review.)
 > Each shipped item carries the correction its own estimate needed — read those before trusting a
 > future backlog entry's effort figure: five of the eight were wrong in a way that mattered.
 
@@ -233,9 +232,17 @@ only if Boot stalls *and* a reachable path appears.
 
 ---
 
-## 10. Boot-managed advisories (Tomcat 11.0.24; Jackson 3.1.5 / 2.21.5 since 2026-10-05) — waiting on a Boot patch
+## 10. Boot-managed advisories (Tomcat 11.0.24; Jackson 3.1.5 / 2.21.5 since 2026-10-05) — ✅ SHIPPED 2026-12-11
 
-**Value: hygiene. Effort: one line, once upstream moves. BLOCKED on an external release.**
+**Closed at the 1.5.0 cut:** `springBoot` **4.0.8 → 4.0.10** (`springBootCompat` **4.1.1 → 4.1.3**),
+which manages `tomcat.version` **11.0.27**, `jackson-bom` **3.1.8**, and `jackson-2-bom` **2.21.8**;
+our own `jackson` pin re-aligned **3.1.7 → 3.1.8**. Re-running the committed sweep
+(`printResolvedRuntime | osv-sweep.py`) over **193 distinct resolved coordinates** across all 9 projects
+returned **`CLEAN — no OSV advisory on any resolved coordinate`** (down from 18 hits on 4.0.8, which
+also picked up a fourth Tomcat 11.0.24 advisory — `GHSA-f525-44xv-f2qj` / `CVE-2026-65637`, HTTP/2
+no-authority SNI bypass, fixed in 11.0.25).
+
+**Value: hygiene. Effort: one line, once upstream moves.**
 
 Found **2026-09-07** by the item-9 re-sweep, on the version **Spring Boot 4.0.8 manages** (`tomcat.version`
 11.0.24 — and 4.1.1 still manages 11.0.24, so no Boot line closes it yet; Tomcat 11.0.25 shipped on
