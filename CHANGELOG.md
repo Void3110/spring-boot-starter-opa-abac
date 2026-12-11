@@ -4,7 +4,7 @@ All notable changes to the published `opa-abac-*` modules. The `example-*` servi
 published; their changes appear here only where they show an adopter what to do. Earlier releases
 (1.0.0 – 1.3.0) are described by their git tags and the README's release notes.
 
-## [Unreleased] — 1.5.0
+## [1.5.0] — 2026-12-11
 
 ### Turning the starter off no longer silently ungates `@OpaPreAuthorize` ([ADR 0038](docs/architecture/adr/0038-disabled-starter-never-ungates-declared-gates.md))
 
@@ -89,6 +89,14 @@ the marker and so cannot refuse a future version; the v1-aware one can.
 to the module's prefix: `example.mcp.identity.*` → `opa.abac.mcp.identity.*` and `example.mcp.agents.profiles[]`
 → `opa.abac.mcp.agents.profiles[]` (same list shape), and `example.mcp.authz.{agent-gate.enabled, policy-path}`
 → `opa.abac.mcp.{agent-gate.enabled, policy-path}`. The old keys no longer bind.
+
+### Dependencies
+
+- **Spring Boot baseline moves `4.0.8` → `4.0.10`** (`springBootCompat` `4.1.1` → `4.1.3`), bringing
+  `tomcat-embed-core` **11.0.27**, `tools.jackson` **3.1.8**, and `com.fasterxml.jackson` **2.21.8**.
+  **`opa-abac-core`** re-aligns its `jackson-databind` pin (`3.1.7` → **3.1.8**) with Boot's managed
+  `jackson-bom`. The pre-publish OSV sweep over all 193 resolved runtime coordinates is **CLEAN** (0 hits,
+  closing the 14 Jackson and 4 Tomcat advisories from Boot 4.0.8).
 
 ### Documentation
 

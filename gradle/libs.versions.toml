@@ -3,14 +3,14 @@
 # 4.0.7 (latest 4.0.x patch at port time) — the single-line Boot 4 target (ADR 0026): Framework 7 /
 # Security 7 / Jakarta EE 11 / Hibernate 7 / Jackson 3, on the Java 25 toolchain and Gradle 9.x
 # wrapper. The resolved-dependency CVE scan is the 7.4 follow-up, run on this post-port tree.
-# 4.0.8 (2026-09-07): the patch that closes ENGINEERING-BACKLOG item 9 — Boot's managed
-# jackson-databind 2.21.x and log4j-api move past the four MODERATE advisories the 1.2.0 pre-publish
-# sweep deferred (they were BOM-managed versions, never overridden). Re-run the OSV sweep on every bump.
-springBoot = "4.0.8"
+# 4.0.10 (2026-12-11, 1.5.0 cut): closes ENGINEERING-BACKLOG item 10 — Boot's managed
+# tomcat-embed-core (11.0.27), tools.jackson (3.1.8), and com.fasterxml.jackson (2.21.8) move past
+# all 18 OSV advisories that affected 4.0.8's managed versions. Re-run the OSV sweep on every bump.
+springBoot = "4.0.10"
 # The newest Boot 4.1.x — its SINGLE purpose is the CI step that re-runs the MCP-related tests on the 4.1 line
 # (ADR 0036 §10: opa-abac-mcp supports Boot 4.0.x AND 4.1.x, both tested). Selected with -PspringBootLine=compat
 # at every Boot-BOM import; the repo's own baseline stays springBoot above. Never referenced otherwise.
-springBootCompat = "4.1.1"
+springBootCompat = "4.1.3"
 springDependencyManagement = "1.1.7"
 openapiGenerator = "7.14.0"
 # Central-Portal-native publishing (ADR 0027). Applied only to the six library modules + the BOM
@@ -30,11 +30,9 @@ pitestJunit5 = "1.2.3"
 
 # Library deps
 # Jackson 3 (tools.jackson). Annotations stay on the com.fasterxml 2.x artifact line (Jackson 3 reads them;
-# databind brings them transitively). 3.1.7 (2026-10-05, the 1.4.0 pre-publish sweep): ahead of Boot 4.0.8's managed
-# 3.1.5, which seven advisories published 2026-09-28..10-01 affect (fixed in 3.1.6/3.1.7). This is OUR pin — it is
-# what opa-abac-core resolves and publishes — so it moves now; the Boot-managed copies follow Boot (backlog item 10).
-# Re-align with Boot's managed version once a Boot 4.0.x patch manages >= 3.1.7.
-jackson = "3.1.7"
+# databind brings them transitively). 3.1.8 (2026-12-11, 1.5.0 cut): re-aligned with Boot 4.0.10's managed
+# jackson-bom 3.1.8 (closing the 3.1.7 ahead-of-Boot pin from 1.4.0).
+jackson = "3.1.8"
 slf4j = "2.0.16"
 # Resilience4j — this catalog pin is authoritative (the library modules do not import the Boot BOM
 # for it). 2.4.0 removed the internal CircuitBreakerStateMachine(name, config, Clock) constructor
