@@ -154,9 +154,21 @@ Source- and binary-compatible with 1.4.0. Two opt-in / operational upgrade notes
    - reconcile the proof-point callouts (unit/IT test total, `opa test` 459/459, ADR count, slice count).
 4. Fill §7 below with the publish log (deployment ID, upload time, Portal publish confirmation).
 
-## 7. The publish log — pending
+## 7. The publish log (2026-12-11) — what actually happened
 
-*(To be recorded in PR 2 after Maven Central publish and `v1.5.0` tag.)*
+- **Release PR merged:** [#145](https://github.com/Void3110/spring-boot-starter-opa-abac/pull/145), squash-merged
+  as `27e5ce4`, with all five CI checks green on both the PR and `main` (run `48779527423`).
+- **Uplink probe:** a 5 MB POST to `https://speed.cloudflare.com/__up` uploaded at **4.71 MB/s** (`http=200`,
+  `1.11 s`), well above the ~500 KB/s threshold (`RELEASING.md` §4a).
+- **Publish (attempt 1 — succeeded):** ran from `main` @ `27e5ce4` with `GRADLE_USER_HOME="$HOME/.gradle"`,
+  the macOS keychain truststore (`JAVA_TOOL_OPTIONS`), `-I /tmp/use-gpg-cmd.init.gradle.kts`,
+  `--no-configuration-cache`, and `--no-daemon`. Uploaded as `AUTOMATIC`, deployment
+  **`ba7a8d9a-cb2f-4ada-aa9a-3212a0ebca52`**, validated and moved to `PUBLISHING` with `errors: {}`:
+  **BUILD SUCCESSFUL in 15 s**.
+- **PUBLISHED** (Portal, 2026-12-11): deployment `ba7a8d9a-cb2f-4ada-aa9a-3212a0ebca52`, **8 of 8 components
+  validated** (all 7 coordinates, with `opa-abac-bom` listed both as `pom` and module). Verified all 7 POMs
+  live (`HTTP 200`) on `repo1.maven.org`, including the new `opa-abac-mcp:1.5.0`.
+- **Tagged:** `v1.5.0` pushed on `27e5ce4`.
 
 ## Not in this release
 
