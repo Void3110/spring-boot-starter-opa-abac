@@ -174,10 +174,10 @@ write path; a role without a requirement is never tag-gated.
 
 ### Step 6 — Gateway and realm
 
-Usually unchanged: routes proxy `/api/*`; APISIX validates the bearer; the app trusts the forwarded
-JWT. Rename the Keycloak clients if you like (`catalog-spa` → `⟨app⟩-spa`) and **add an audience
-binding** before anyone but you uses the rig — the example does not have one yet
-(`docs/to-do/planning/GATEWAY-AUDIENCE-BINDING/`).
+Usually unchanged: routes proxy `/api/*`; APISIX validates the bearer (signature, expiry, issuer,
+and `aud`); the app trusts the forwarded JWT. Rename the Keycloak clients if you like
+(`catalog-spa` → `⟨app⟩-spa`) and keep the `gateway-audience` mapper aligned with your gateway
+client ID (`docs/to-do/implemented/GATEWAY-AUDIENCE-BINDING/`, ADR 0035).
 
 ### Step 7 — The console (optional)
 

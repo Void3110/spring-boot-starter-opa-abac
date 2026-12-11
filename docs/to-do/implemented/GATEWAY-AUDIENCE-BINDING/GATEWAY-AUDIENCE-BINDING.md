@@ -1,19 +1,28 @@
 ---
 tags:
-  - status/planned
+  - status/done
   - type/project
   - area/abac
   - area/keycloak
   - area/deploy
+  - area/mcp
 ---
 
 # GATEWAY-AUDIENCE-BINDING — tokens bound to this gateway, on APISIX 3.19, and an MCP surface an OAuth client can find
 
-> **Status: 📐 designed 2026-10-28** — grill-me settled thirteen forks; the design is [[00-DESIGN]]
+> ✅ **SHIPPED 2026-12-11** — branch `feature/void3110/gateway-audience-binding` (PR #143, squash-merged as
+> `2c8817a`), T1–T4 + QA-E13 fixes (backlog 27–28) all green, collaborative build + four-round review by
+> Opus + Codex ×2 (Approved with fixes, terminal round 4 APPROVE ×3 with no findings —
+> [[../../../code-review/GATEWAY-AUDIENCE-BINDING-REVIEW|review note]]). `./gradlew build` **1,537 tests, 0 failures** ·
+> full newman suite on three rigs **787 assertions, 0 failed** + SPA smoke 4/4 + agent matrix E1–E17 **110/0** ·
+> QA E13 real Claude Code login through RFC 9728 discovery · CI 5/5 green. Release **1.5.0** (ADR 0038 +
+> MCP-AUTH-LIBRARY + this slice) is next.
+
+> **Status: ✅ shipped 2026-12-11 (PR #143); designed + built 2026-10-28..29; reviewed 2026-10-29.** Grill-me settled thirteen forks; the design is [[00-DESIGN]]
 > and the contract [[0035-audience-bound-gateway-tokens|ADR 0035]]. **Scope grew on 2026-10-15** (maintainer): the slice
 > also carries MCP OAuth discovery (RFC 9728) for `example-mcp-server`, an MCP host **agent** client and audience binding on
 > `/mcp`; it lands **before the 1.5.0 cut**. Target moved to **APISIX 3.19.0** (released 2026-09-28). Four tickets: T1 the
-> bump · T2 issuer + audience in the plugin · T3 the MCP OAuth surface · T4 docs. **Decomposed 2026-10-28** ([[01-DECOMPOSITION]], [[10-QA-TEST-CASES]], STATUS-01…04; no prompt — collaborative). **Built:** T1–T3 2026-10-28, T4 2026-10-29 (QA E13 — Claude Code logged in for real). **Reviewed** 2026-10-29: four rounds, Opus + Codex ×2, approved with fixes ([[GATEWAY-AUDIENCE-BINDING-REVIEW]]). **Next:** the PR, then the folder moves to `implemented/` and the 1.5.0 cut. The research below is the record it was designed from.
+> bump · T2 issuer + audience in the plugin · T3 the MCP OAuth surface · T4 docs. **Decomposed 2026-10-28** ([[01-DECOMPOSITION]], [[10-QA-TEST-CASES]], STATUS-01…04; no prompt — collaborative). **Built:** T1–T3 2026-10-28, T4 2026-10-29 (QA E13 — Claude Code logged in for real). **Reviewed** 2026-10-29: four rounds, Opus + Codex ×2, approved with fixes ([[GATEWAY-AUDIENCE-BINDING-REVIEW]]). The research below is the record it was designed from.
 >
 > **Validated:** 2026-10-28 — mechanical + adversarial clean; 3 delta checks after 3 amendments. The adversarial
 > pass was one full round by four independent reviewers given an identical read-only brief (two Claude models, two
